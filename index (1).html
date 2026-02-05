@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moliyaviy Biznes Reja - Iqtisodiyot va Pedagogika Universiteti</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #059669;
+            --primary-dark: #047857;
+            --secondary: #0891b2;
+            --accent: #06b6d4;
+            --dark: #1f2937;
+            --darker: #111827;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(160deg, #1f2937 0%, #111827 50%, #0f172a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(5, 150, 105, 0.15) 0%, transparent 70%);
+            animation: pulse-glow 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .nav-fixed {
+            backdrop-filter: blur(20px);
+            background: rgba(17, 24, 39, 0.9);
+            border-bottom: 1px solid rgba(5, 150, 105, 0.2);
+        }
+
+        .finance-text {
+            background: linear-gradient(135deg, #059669, #0891b2, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(5, 150, 105, 0.2);
+        }
+
+        .btn-finance {
+            background: linear-gradient(135deg, #059669, #0891b2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-finance:hover {
+            box-shadow: 0 10px 20px rgba(5, 150, 105, 0.3);
+            transform: scale(1.05);
+        }
+
+        .section-light {
+            background: linear-gradient(180deg, #f0fdf4 0%, #ecfeff 100%);
+        }
+
+        .section-dark {
+            background: linear-gradient(180deg, #111827 0%, #1f2937 100%);
+        }
+
+        .underline-finance {
+            position: relative;
+        }
+
+        .underline-finance::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #059669, #0891b2);
+            border-radius: 2px;
+        }
+
+        .accordion-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s ease;
+        }
+
+        .accordion-panel.open {
+            max-height: 3000px;
+        }
+
+        .icon-box {
+            background: linear-gradient(135deg, #059669, #0891b2);
+        }
+
+        .teacher-photo {
+            border: 4px solid transparent;
+            background: linear-gradient(#1f2937, #1f2937) padding-box,
+                        linear-gradient(135deg, #059669, #0891b2) border-box;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #059669, #0891b2);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <!-- Navigatsiya -->
+    <nav id="mainNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 icon-box rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-white font-bold tracking-wide">MOLIYAVIY BIZNES REJA</h1>
+                        <p class="text-gray-400 text-xs">IPU • O'quv fani</p>
+                    </div>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#home" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">Asosiy</a>
+                    <a href="#about" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">Fan haqida</a>
+                    <a href="#system" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">Tizim</a>
+                    <a href="#documents" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">Hujjatlar</a>
+                    <a href="#practice" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">Amaliyot</a>
+                    <a href="#teacher" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">O'qituvchi</a>
+                    <a href="#contact" class="btn-finance px-5 py-2 rounded-full text-white text-sm font-medium">Aloqa</a>
+                </div>
+
+                <button id="mobileMenuBtn" class="lg:hidden text-white p-2">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center relative pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20 text-center">
+            <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-full px-6 py-2 mb-8">
+                <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+                <span class="text-emerald-400 text-sm font-medium">2025-2026 O'quv yili</span>
+            </div>
+            <h1 class="text-5xl sm:text-7xl lg:text-8xl font-extrabold mb-6">
+                <span class="finance-text">MOLIYAVIY</span>
+                <span class="text-white"> BIZNES REJA</span>
+            </h1>
+            <p class="text-xl sm:text-2xl text-gray-400 mb-4 font-light">
+                Iqtisodiyot va Pedagogika Universiteti
+            </p>
+            <p class="text-gray-500 max-w-2xl mx-auto mb-12 leading-relaxed">
+                Biznes loyihalarni tahlil qilish, moliyaviy rejalashtirish, investitsiyalarni baholash va risklarni boshqarishning nazariy hamda amaliy asoslarini o'rganing.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-20">
+                <a href="#documents" class="btn-finance px-10 py-4 rounded-xl text-white font-semibold inline-flex items-center justify-center gap-2 shadow-2xl">
+                    <i class="fas fa-folder-open"></i> Materiallar
+                </a>
+                <a href="#about" class="bg-white/5 border border-white/20 px-10 py-4 rounded-xl text-white font-semibold inline-flex items-center justify-center gap-2 hover:bg-white/10 transition-all">
+                    <i class="fas fa-play-circle"></i> Boshlash
+                </a>
+            </div>
+
+            <!-- Yangilangan Statistika Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 max-w-6xl mx-auto">
+                <div class="stat-card bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-6 hover-lift">
+                    <div class="text-4xl font-bold finance-text mb-2">20</div>
+                    <div class="text-gray-400 text-sm">Ma'ruzalar</div>
+                </div>
+                <div class="stat-card bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-6 hover-lift">
+                    <div class="text-4xl font-bold finance-text mb-2">20</div>
+                    <div class="text-gray-400 text-sm">Amaliyot</div>
+                </div>
+                <div class="stat-card bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-6 hover-lift">
+                    <div class="text-4xl font-bold finance-text mb-2">20</div>
+                    <div class="text-gray-400 text-sm">Mustaqil ish</div>
+                </div>
+                <div class="stat-card bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-6 hover-lift">
+                    <div class="text-4xl font-bold finance-text mb-2">4</div>
+                    <div class="text-gray-400 text-sm">Kredit</div>
+                </div>
+                <div class="stat-card bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-6 hover-lift">
+                    <div class="text-4xl font-bold finance-text mb-2">120</div>
+                    <div class="text-gray-400 text-sm">Soat</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-light py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-block bg-emerald-100 text-emerald-600 text-sm font-semibold px-4 py-2 rounded-full mb-4">Fan ma'lumotlari</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 underline-finance pb-4">Fan haqida</h2>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-8 text-gray-800">
+                <div class="bg-white rounded-3xl p-8 shadow-xl hover-lift border-l-4 border-emerald-500">
+                    <div class="w-16 h-16 icon-box rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-crosshairs text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Fan maqsadi</h3>
+                    <p class="leading-relaxed text-gray-600">
+                        Talabalarga moliyaviy biznes rejasini tayyorlash, loyihalarni baholash va moliyaviy tahlil qilish bo'yicha nazariy bilimlar hamda amaliy ko'nikmalarni o'rgatish, investitsiyalarni boshqarish strategiyalarini tushuntirish.
+                    </p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow-xl hover-lift border-l-4 border-cyan-500">
+                    <div class="w-16 h-16 bg-gradient-to-br from-cyan-500 to-teal-500 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-list-check text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Fan vazifalari</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-emerald-500 mt-1"></i>
+                            <span>Biznes rejasini tuzish metodologiyasini o'rgatish</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-emerald-500 mt-1"></i>
+                            <span>Moliyaviy loyihalarni baholash usullarini tahlil qilish</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-emerald-500 mt-1"></i>
+                            <span>Mustaqil ijodiy fikrlashni rivojlantirish</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Section -->
+    <section id="system" class="section-dark py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-block bg-emerald-500/20 text-emerald-400 text-sm font-semibold px-4 py-2 rounded-full mb-4 border border-emerald-500/30">
+                    <i class="fas fa-sitemap mr-2"></i>Tizim
+                </span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-white underline-finance pb-4">Moliyaviy tizim</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card-glass rounded-3xl p-8 text-center hover-lift">
+                    <div class="w-20 h-20 icon-box rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-coins text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Moliyaviy reja</h3>
+                    <p class="text-gray-400 text-sm">Kapital tashkil etish, daromadlar va xarajatlar prognozi, moliyaviy natijalar.</p>
+                </div>
+                <div class="card-glass rounded-3xl p-8 text-center hover-lift">
+                    <div class="w-20 h-20 icon-box rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-chart-line text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Loyiha baholash</h3>
+                    <p class="text-gray-400 text-sm">NPV, IRR va ROI ko'rsatkichlari tahlili hamda investitsion jozibadorlik.</p>
+                </div>
+                <div class="card-glass rounded-3xl p-8 text-center hover-lift">
+                    <div class="w-20 h-20 icon-box rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shield-halved text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Risklar tahlili</h3>
+                    <p class="text-gray-400 text-sm">Moliyaviy risklarni boshqarish, sensitivlik tahlili va diversifikatsiya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documents Section -->
+    <section id="documents" class="section-light py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-block bg-emerald-100 text-emerald-600 text-sm font-semibold px-4 py-2 rounded-full mb-4">
+                    <i class="fas fa-folder mr-2"></i>Materiallar
+                </span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 underline-finance pb-4">Fan hujjatlari</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Fan hujjatlari -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl hover-lift group">
+                    <div class="h-40 bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center">
+                        <i class="fas fa-file-contract text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Fan hujjatlari</h3>
+                        <p class="text-gray-500 text-sm mb-6">Sillabus, fan dasturi va baholash mezonlari.</p>
+                        <a href="https://drive.google.com/drive/folders/1y1S6dVxrNe4isHnfReunKz5uJHzuS2hD?usp=drive_link" target="_blank" class="btn-finance w-full py-3 rounded-xl text-white font-medium inline-flex items-center justify-center gap-2">
+                            <i class="fas fa-folder-open"></i> Ko'rish
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ma'ruzalar -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl hover-lift group">
+                    <div class="h-40 bg-gradient-to-br from-cyan-500 to-teal-600 flex items-center justify-center">
+                        <i class="fas fa-book-reader text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Ma'ruzalar matni</h3>
+                        <p class="text-gray-500 text-sm mb-6">20 ta mavzu bo'yicha to'liq nazariy ma'ruzalar to'plami.</p>
+                        <a href="https://drive.google.com/drive/folders/1H3JHWwQno8lmfJv0vRZvbBOF_cn42OKb?usp=drive_link" target="_blank" class="bg-gradient-to-r from-cyan-500 to-teal-600 w-full py-3 rounded-xl text-white font-medium inline-flex items-center justify-center gap-2">
+                            <i class="fas fa-folder-open"></i> Ko'rish
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Taqdimotlar -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl hover-lift group">
+                    <div class="h-40 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-presentation-screen text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Taqdimotlar</h3>
+                        <p class="text-gray-500 text-sm mb-6">Mavzular bo'yicha vizual o'quv materiallari (PPT).</p>
+                        <a href="https://drive.google.com/drive/folders/1lflVmIykEhdzdnXWYfrGkrs69oL5qcK2?usp=drive_link" target="_blank" class="bg-gradient-to-r from-indigo-500 to-purple-600 w-full py-3 rounded-xl text-white font-medium inline-flex items-center justify-center gap-2">
+                            <i class="fas fa-folder-open"></i> Ko'rish
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Namunaviy Biznes Rejalar -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-xl hover-lift group sm:col-span-2">
+                    <div class="h-40 bg-gradient-to-br from-teal-500 to-emerald-400 flex items-center justify-center">
+                        <i class="fas fa-file-invoice-dollar text-white text-6xl"></i>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Namunaviy biznes rejalar</h3>
+                        <p class="text-gray-500 text-sm mb-6">Turli sohalar uchun tayyorlangan namunaviy loyihalar to'plami.</p>
+                        <a href="https://drive.google.com/drive/folders/1sNo0avT9cBpFFyuxyWSkKtTDj5YcuKNO?usp=drive_link" target="_blank" class="bg-gradient-to-r from-teal-500 to-emerald-400 px-12 py-3 rounded-xl text-white font-medium inline-flex items-center justify-center gap-2">
+                            <i class="fas fa-external-link-alt"></i> Namunalarni ko'rish
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Section -->
+    <section id="practice" class="section-dark py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-block bg-emerald-500/20 text-emerald-400 text-sm font-semibold px-4 py-2 rounded-full mb-4 border border-emerald-500/30">
+                    <i class="fas fa-flask mr-2"></i>Amaliyot
+                </span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-white underline-finance pb-4">Mashg'ulotlar</h2>
+            </div>
+            <div class="max-w-4xl mx-auto space-y-4">
+                <!-- Amaliy Mashg'ulotlar Accordion -->
+                <div class="card-glass rounded-2xl overflow-hidden mb-4">
+                    <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 icon-box rounded-xl flex items-center justify-center">
+                                <i class="fas fa-clipboard-list text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">20 ta Amaliy Mashg'ulot</h3>
+                                <p class="text-gray-400 text-sm">Amaliy ko'nikmalarni shakllantirish uchun vazifalar.</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-emerald-500 text-xl transition-transform"></i>
+                    </button>
+                    <div class="accordion-panel">
+                        <div class="p-8 pt-2">
+                            <div class="bg-gray-800/50 rounded-2xl p-8 text-center border border-gray-700">
+                                <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                                    Barcha amaliy mashg'ulotlar, masalalar va keyslarni quyidagi havola orqali yuklab olishingiz mumkin:
+                                </p>
+                                <a href="https://drive.google.com/drive/folders/1uTOaDXErH1nhH8kysvGDsCbpJF1XklEC?usp=drive_link" target="_blank" class="btn-finance px-12 py-4 rounded-xl text-white font-bold inline-flex items-center gap-3 shadow-xl">
+                                    <i class="fas fa-external-link-alt"></i> Amaliyot papkasiga o'tish
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mustaqil Ish Accordion -->
+                <div class="card-glass rounded-2xl overflow-hidden">
+                    <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-user-edit text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-white">20 ta Mustaqil ishlar</h3>
+                                <p class="text-gray-400 text-sm">Tadqiqot mavzulari va mustaqil ta'lim topshiriqlari.</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-indigo-400 text-xl transition-transform"></i>
+                    </button>
+                    <div class="accordion-panel">
+                        <div class="p-8 pt-2">
+                            <div class="bg-gray-800/50 rounded-2xl p-6 border border-gray-700">
+                                <h4 class="text-indigo-400 font-bold mb-4">Mavzular yo'nalishlari:</h4>
+                                <ul class="text-sm text-gray-300 space-y-2">
+                                    <li class="flex items-center gap-2"><i class="fas fa-caret-right text-indigo-500"></i> Moliyaviy bozorlar tahlili va prognozlash</li>
+                                    <li class="flex items-center gap-2"><i class="fas fa-caret-right text-indigo-500"></i> Innovatsion loyihalar biznes rejasi</li>
+                                    <li class="flex items-center gap-2"><i class="fas fa-caret-right text-indigo-500"></i> Investitsiya portfelini shakllantirish</li>
+                                    <li class="flex items-center gap-2"><i class="fas fa-caret-right text-indigo-500"></i> Milliy iqtisodiyotda kichik biznesning roli</li>
+                                </ul>
+                                <p class="text-gray-500 text-xs mt-6 italic">* Batafsil ro'yxatni kafedradan yoki o'quv materiallaridan olishingiz mumkin.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teacher Section -->
+    <section id="teacher" class="section-light py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-block bg-emerald-100 text-emerald-600 text-sm font-semibold px-4 py-2 rounded-full mb-4">
+                    <i class="fas fa-user-tie mr-2"></i>Pedagog
+                </span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 underline-finance pb-4">Fan o'qituvchisi</h2>
+            </div>
+            <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden">
+                <div class="lg:flex">
+                    <!-- Photo Side -->
+                    <div class="lg:w-2/5 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 p-10 flex flex-col items-center justify-center text-center">
+                        <div class="w-56 h-56 teacher-photo rounded-full overflow-hidden mb-6 shadow-2xl">
+                            <img src="creator.jpg" alt="Astanaev Qulmaxammat" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Astanaev Qulmaxammat</h3>
+                        <p class="text-gray-400 mb-4">Sanayevich</p>
+                        <span class="bg-emerald-500 text-white text-xs font-bold px-6 py-2 rounded-full uppercase tracking-widest shadow-lg">
+                            Iqtisodiyot kafedrasi v.b dotsenti
+                        </span>
+                    </div>
+                    <!-- Info Side -->
+                    <div class="lg:w-3/5 p-10">
+                        <div class="mb-8 border-b border-gray-100 pb-6">
+                            <h4 class="text-emerald-600 font-bold uppercase text-xs tracking-widest mb-1">Ilmiy daraja va unvon</h4>
+                            <p class="text-gray-900 text-2xl font-extrabold">Siyosiy fanlar nomzodi</p>
+                        </div>
+                        
+                        <div class="grid sm:grid-cols-2 gap-6 mb-10">
+                            <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                                <p class="text-gray-400 text-xs mb-1">Tug'ilgan yili</p>
+                                <p class="font-bold text-gray-900">29.06.1965</p>
+                            </div>
+                            <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                                <p class="text-gray-400 text-xs mb-1">Tug'ilgan joyi</p>
+                                <p class="font-bold text-gray-900">Qashqadaryo viloyati</p>
+                            </div>
+                            <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                                <p class="text-gray-400 text-xs mb-1">Mutaxassisligi</p>
+                                <p class="font-bold text-gray-900">Iqtisodchi, moliyachi</p>
+                            </div>
+                            <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                                <p class="text-gray-400 text-xs mb-1">Ma'lumoti</p>
+                                <p class="font-bold text-gray-900">Oliy (Akademiya bitiruvchisi)</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-8">
+                            <div>
+                                <h4 class="font-bold text-gray-900 flex items-center gap-2 mb-4">
+                                    <i class="fas fa-university text-emerald-500"></i> Ta'lim
+                                </h4>
+                                <ul class="text-sm text-gray-600 space-y-2">
+                                    <li class="flex items-center gap-2"><i class="fas fa-circle text-[6px] text-emerald-400"></i> Samarqand moliya texnikumi (1985)</li>
+                                    <li class="flex items-center gap-2"><i class="fas fa-circle text-[6px] text-emerald-400"></i> Toshkent moliya instituti (1992)</li>
+                                    <li class="flex items-center gap-2"><i class="fas fa-circle text-[6px] text-emerald-400"></i> Davlat va jamiyat qurilishi akademiyasi (2003)</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold text-gray-900 flex items-center gap-2 mb-4">
+                                    <i class="fas fa-history text-cyan-500"></i> Mehnat faoliyati
+                                </h4>
+                                <div class="text-sm text-gray-600 space-y-3">
+                                    <div class="flex gap-4">
+                                        <span class="font-bold text-gray-800 min-w-[80px]">1999-2004:</span>
+                                        <span>Chiroqchi va Kasbi tuman hokimi o'rinbosari.</span>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <span class="font-bold text-gray-800 min-w-[80px]">2019-2023:</span>
+                                        <span>Kichik sanoat zonalari direksiyasi direktori.</span>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <span class="font-bold text-emerald-600 min-w-[80px]">2023-h.v:</span>
+                                        <span class="font-medium">IPU «Iqtisodiyot» kafedrasi o'qituvchisi.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-dark py-24">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <span class="inline-block bg-emerald-500/20 text-emerald-400 text-sm font-semibold px-6 py-2 rounded-full mb-8 border border-emerald-500/30">Bog'lanish</span>
+            <h2 class="text-4xl lg:text-5xl font-extrabold text-white mb-16">Savollaringiz bormi?</h2>
+            <div class="grid sm:grid-cols-2 gap-8">
+                <div class="card-glass p-10 rounded-3xl hover-lift">
+                    <div class="w-16 h-16 bg-emerald-500/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-envelope text-emerald-500 text-3xl"></i>
+                    </div>
+                    <h4 class="text-white font-bold text-xl mb-2">Elektron pochta</h4>
+                    <p class="text-gray-400">info@ipu.uz</p>
+                </div>
+                <div class="card-glass p-10 rounded-3xl hover-lift">
+                    <div class="w-16 h-16 bg-cyan-500/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-map-marker-alt text-cyan-500 text-3xl"></i>
+                    </div>
+                    <h4 class="text-white font-bold text-xl mb-2">Manzil</h4>
+                    <p class="text-gray-400">Qarshi shahri, IPU universiteti kampusi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 py-12 border-t border-gray-800 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <div class="w-10 h-10 icon-box rounded-lg flex items-center justify-center">
+                    <i class="fas fa-chart-line text-white"></i>
+                </div>
+                <span class="text-white font-bold tracking-widest uppercase">Moliyaviy Biznes Reja</span>
+            </div>
+            <p class="text-gray-600 text-sm">© 2025-2026 IPU Iqtisodiyot kafedrasi • Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) nav.classList.add('nav-fixed');
+            else nav.classList.remove('nav-fixed');
+        });
+
+        // Accordion functionality for Practice section
+        function toggleAccordion(btn) {
+            const panel = btn.nextElementSibling;
+            const icon = btn.querySelector('.fa-chevron-down');
+            
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+</html>
